@@ -19,7 +19,8 @@ export type Article = {
 export type Paper = {
   id: string;
   category: Category;
-  title: string;
+  title: string; // 원문(영문)
+  titleKo?: string; // 한국어 번역 (실패하면 없음)
   authors: string; // "홍길동 외 2명"
   journal: string;
   date: string; // YYYY-MM-DD

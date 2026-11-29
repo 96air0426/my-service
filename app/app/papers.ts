@@ -53,11 +53,28 @@ async function fetchCategory(category: Category): Promise<Paper[]> {
   });
 }
 
+// 제목 한국어 번역: 구글 번역 공개 엔드포인트(API 키 불필요, 비공식). 실패하면 번역 없이 원문만 보여 준다.
+// 나중에 더 자연스러운 번역이 필요하면 이 함수만 Gemini 호출로 바꾸면 된다.
+async function translateToKo(text: string): Promise<string | undefined> {
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url, { next: { revalidate: 7 * 86400 }, signal: AbortSignal.timeout(6000) });
+    if (!res.ok) return undefined;
+    const json = (await res.json()) as [[string, string][]];
+    const ko = json[0].map((seg) => seg[0]).join("").trim();
+    return ko && ko !== text ? ko : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function getPapers(): Promise<Paper[]> {
   const results = await Promise.allSettled(CATEGORIES.map(fetchCategory));
   const seen = new Set<string>();
-  return results
+  const papers = results
     .flatMap((r) => (r.status === "fulfilled" ? r.value : []))
     .sort((a, b) => b.date.localeCompare(a.date))
     .filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));
+  const ko = await Promise.all(papers.map((p) => translateToKo(p.title)));
+  return papers.map((p, i) => ({ ...p, titleKo: ko[i] }));
 }

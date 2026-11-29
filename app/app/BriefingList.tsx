@@ -113,7 +113,7 @@ export default function BriefingList({ articles, papers }: { articles: Article[]
       <section className="mt-14 border-t border-line pt-10">
         <h2 className="text-2xl font-bold">최신 논문</h2>
         <p className="mt-2 text-sm text-muted">
-          관광·호스피탈리티 분야에서 최근 6개월 안에 발표된 논문이에요. 제목을 누르면 논문 페이지가 새 탭에서 열려요.
+          관광·호스피탈리티 분야에서 최근 6개월 안에 발표된 논문이에요. 제목은 한국어로 번역해 보여 주고(자동 번역이라 어색할 수 있어요), 아래에 영어 원제를 함께 적어요. 누르면 논문 페이지가 새 탭에서 열려요.
         </p>
         {paperList.length === 0 ? (
           <p className="mt-4 rounded-[var(--radius)] border border-line bg-surface p-6 text-muted">
@@ -135,7 +135,10 @@ export default function BriefingList({ articles, papers }: { articles: Article[]
                     <span>{p.category}</span>
                     <span className="tabular-nums">{p.date}</span>
                   </div>
-                  <h3 className="mt-2 text-base font-bold leading-snug group-hover:text-accent">{p.title}</h3>
+                  <h3 className="mt-2 break-keep text-base font-bold leading-snug group-hover:text-accent">
+                    {p.titleKo ?? p.title}
+                  </h3>
+                  {p.titleKo && <p className="mt-1 text-sm text-muted">{p.title}</p>}
                   <p className="mt-1 text-sm text-muted">
                     {p.authors} · {p.journal}
                   </p>
