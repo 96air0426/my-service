@@ -3,11 +3,11 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 @import "tailwindcss";
 
-/* tone: 믿음직한 전문(딥 틸 변형) — 교수·학생·사업자가 보는 뉴스·논문 서비스라 차분한 청록으로 신뢰감을 줬다. 글꼴은 IBM Plex Sans KR. */
+/* tone: 믿음직한 전문(딥 틸 변형, 야간 심해) — 교수·학생·사업자가 보는 뉴스·논문 서비스라 신뢰감을 주되, 차분하고 웅장하고 무게 있게 깊은 청록 어둠 위에 옅은 청록 강조를 얹었다. 글꼴은 IBM Plex Sans KR. */
 :root {
-  --bg: #F4F7F8; --surface: #FFFFFF; --ink: #0F2229; --muted: #546A72;
-  --line: #D9E4E8; --accent: #0B6E83; --on-accent: #FFFFFF;
-  --radius: 10px;
+  --bg: #0A161B; --surface: #0F2229; --ink: #E9F0F2; --muted: #9DB0B7;
+  --line: #1F3640; --accent: #6CC3D3; --on-accent: #06222A;
+  --radius: 6px;
   --font-body: "IBM Plex Sans KR", "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
 }
