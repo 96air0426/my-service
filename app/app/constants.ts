@@ -15,3 +15,13 @@ export type Article = {
   publishedAt: number; // ms, 정렬용
   url: string;
 };
+
+export type Paper = {
+  id: string;
+  category: Category;
+  title: string;
+  authors: string; // "홍길동 외 2명"
+  journal: string;
+  date: string; // YYYY-MM-DD
+  url: string;
+};

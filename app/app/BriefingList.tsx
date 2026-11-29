@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CATEGORIES, CHANGES, type Article, type Category, type Change } from "./constants";
+import { CATEGORIES, CHANGES, type Article, type Category, type Change, type Paper } from "./constants";
 
 type CatFilter = "전체" | Category;
 type ChangeFilter = "전체" | Change;
@@ -55,7 +55,7 @@ function CardLink({ a, large }: { a: Article; large?: boolean }) {
   );
 }
 
-export default function BriefingList({ articles }: { articles: Article[] }) {
+export default function BriefingList({ articles, papers }: { articles: Article[]; papers: Paper[] }) {
   const [cat, setCat] = useState<CatFilter>("전체");
   const [change, setChange] = useState<ChangeFilter>("전체");
 
@@ -63,6 +63,7 @@ export default function BriefingList({ articles }: { articles: Article[] }) {
     (a) => (cat === "전체" || a.category === cat) && (change === "전체" || a.change === change),
   );
   const [top, ...rest] = list;
+  const paperList = papers.filter((p) => cat === "전체" || p.category === cat).slice(0, cat === "전체" ? 6 : 4);
 
   return (
     <>
@@ -108,6 +109,42 @@ export default function BriefingList({ articles }: { articles: Article[] }) {
           )}
         </>
       )}
+
+      <section className="mt-14 border-t border-line pt-10">
+        <h2 className="text-2xl font-bold">최신 논문</h2>
+        <p className="mt-2 text-sm text-muted">
+          관광·호스피탈리티 분야에서 최근 6개월 안에 발표된 논문이에요. 제목을 누르면 논문 페이지가 새 탭에서 열려요.
+        </p>
+        {paperList.length === 0 ? (
+          <p className="mt-4 rounded-[var(--radius)] border border-line bg-surface p-6 text-muted">
+            {papers.length === 0
+              ? "지금은 논문을 불러오지 못했어요. 잠시 후 새로고침해 주세요."
+              : "이 분야의 최신 논문이 아직 없어요."}
+          </p>
+        ) : (
+          <ul className="mt-4 divide-y divide-line rounded-[var(--radius)] border border-line bg-surface">
+            {paperList.map((p) => (
+              <li key={p.id}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block p-5 transition-colors hover:bg-bg"
+                >
+                  <div className="flex items-center justify-between gap-3 text-sm text-muted">
+                    <span>{p.category}</span>
+                    <span className="tabular-nums">{p.date}</span>
+                  </div>
+                  <h3 className="mt-2 text-base font-bold leading-snug group-hover:text-accent">{p.title}</h3>
+                  <p className="mt-1 text-sm text-muted">
+                    {p.authors} · {p.journal}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </>
   );
 }

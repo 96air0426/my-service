@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BriefingList from "./BriefingList";
 import { getArticles } from "./news";
+import { getPapers } from "./papers";
 
 export const metadata: Metadata = { title: "오늘의 브리핑 · 호스피 데일리" };
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "오늘의 브리핑 · 호스피 데
 export const dynamic = "force-dynamic";
 
 export default async function AppPage() {
-  const { articles, failed } = await getArticles();
+  const [{ articles, failed }, papers] = await Promise.all([getArticles(), getPapers()]);
   const today = new Intl.DateTimeFormat("ko-KR", {
     year: "numeric",
     month: "long",
@@ -39,7 +40,7 @@ export default async function AppPage() {
               <p className="mt-2 text-muted">잠시 후 페이지를 새로고침해 주세요. 계속 안 되면 알려 주세요.</p>
             </div>
           ) : (
-            <BriefingList articles={articles} />
+            <BriefingList articles={articles} papers={papers} />
           )}
         </div>
       </main>
