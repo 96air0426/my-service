@@ -60,13 +60,10 @@ export default function Home() {
               매일 새로 쓰이는 뉴스와 논문, 그리고 생각해 볼 질문까지.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                className="rounded-[var(--radius)] bg-accent px-5 py-3 font-semibold text-on-accent"
-              >
+              <a href="/app" className="rounded-[var(--radius)] bg-accent px-5 py-3 font-semibold text-on-accent">
                 오늘 아침 브리핑 열기
-              </button>
-              <span className="text-sm text-muted">본 서비스는 곧 열려요</span>
+              </a>
+              
             </div>
           </div>
 
@@ -194,13 +191,10 @@ export default function Home() {
             오늘의 관광산업을 한 장으로 읽어 보세요
           </h2>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              className="rounded-[var(--radius)] bg-accent px-5 py-3 font-semibold text-on-accent"
-            >
+            <a href="/app" className="rounded-[var(--radius)] bg-accent px-5 py-3 font-semibold text-on-accent">
               오늘 아침 브리핑 열기
-            </button>
-            <span className="text-sm text-muted">본 서비스는 곧 열려요</span>
+            </a>
+            
           </div>
         </section>
       </main>
