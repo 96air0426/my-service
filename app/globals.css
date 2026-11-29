@@ -1,30 +1,22 @@
-/* Pretendard(한글 본문 폰트). @import는 반드시 "tailwindcss" 위(먼저)에 둔다 — 뒤에 두면 프로덕션 빌드에서 드롭된다. */
+/* IBM Plex Sans KR(본문·제목 글꼴)과 Pretendard(예비). @import는 반드시 "tailwindcss" 위(먼저)에 둔다 — 뒤에 두면 프로덕션 빌드에서 드롭된다. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap");
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 @import "tailwindcss";
 
+/* tone: 믿음직한 전문(딥 틸 변형) — 교수·학생·사업자가 보는 뉴스·논문 서비스라 차분한 청록으로 신뢰감을 줬다. 글꼴은 IBM Plex Sans KR. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --font-pretendard: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+  --bg: #F4F7F8; --surface: #FFFFFF; --ink: #0F2229; --muted: #546A72;
+  --line: #D9E4E8; --accent: #0B6E83; --on-accent: #FFFFFF;
+  --radius: 10px;
+  --font-body: "IBM Plex Sans KR", "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-pretendard);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-ink: var(--ink);
+  --color-muted: var(--muted); --color-line: var(--line);
+  --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-pretendard);
-}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); }
