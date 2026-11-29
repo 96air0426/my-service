@@ -5,8 +5,8 @@
 
 /* tone: 믿음직한 전문(딥 틸 변형, 야간 심해) — 교수·학생·사업자가 보는 뉴스·논문 서비스라 신뢰감을 주되, 차분하고 웅장하고 무게 있게 깊은 청록 어둠 위에 옅은 청록 강조를 얹었다. 글꼴은 IBM Plex Sans KR. */
 :root {
-  --bg: #0A161B; --surface: #0F2229; --ink: #E9F0F2; --muted: #9DB0B7;
-  --line: #1F3640; --accent: #6CC3D3; --on-accent: #06222A;
+  --bg: #14262E; --surface: #1B343E; --ink: #EDF3F5; --muted: #A9BCC3;
+  --line: #2B4852; --accent: #7BCCDA; --on-accent: #08262E;
   --radius: 6px;
   --font-body: "IBM Plex Sans KR", "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;

@@ -49,7 +49,7 @@ export default function Home() {
             <p className="mb-4 text-sm font-medium text-accent">
               관광학 교수자 · 학생 · 관광사업자를 위한 데일리 브리핑
             </p>
-            <h1 className="break-keep text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+            <h1 className="break-keep text-5xl font-bold leading-tight tracking-tight md:text-7xl">
               관광산업의 변화,
               <br />
               가장 먼저 짚어드립니다
